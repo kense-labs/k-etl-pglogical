@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `ed0e9716546f214b2b3bde0e5629da4aa920be16`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d230904978caf13533089479211dd372c697d7e0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为PostgreSQL pgoutput 逻辑复制消息状态机，强制事务必须按 Begin(B)->DML(I/U/D)->Commit(C) 顺序推进并单调更新确认 LSN。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 3 个，为假的有 21 个。
 - 输入边界为事务激活状态 0..1、消息类型 B/I/U/D/C/X 与 LSN 顺序共 36 组逻辑复制解码。

@@ -1,6 +1,6 @@
 # k-etl-pglogical
 
-K0747 · 逻辑复制记录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0747 · 逻辑复制记录 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 PostgreSQL pgoutput 逻辑复制消息状态机，强制事务必须按 Begin(B)->DML(I/U/D)->Commit(C) 顺序推进并单调更新确认 LSN。
 
@@ -11,7 +11,7 @@ PostgreSQL pgoutput 逻辑复制消息状态机，强制事务必须按 Begin(B)
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_pglogical;`：
 
 ```sh
-k add kense-labs/k-etl-pglogical --version "^0.1.0"
+k add kense-labs/k-etl-pglogical --version "^0.1.1"
 k lock
 k audit
 ```
