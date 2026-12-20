@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_pglogical_core;
 
 import std;
 

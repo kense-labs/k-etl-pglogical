@@ -1,7 +1,7 @@
 namespace etl_pglogical;
 
 import std;
-import .internal.core;
+import .internal.etl_pglogical_core;
 
 struct ReplState {
     in_tx:         bool = false,
@@ -34,7 +34,7 @@ fn decode_change(st: ReplState&, tag: u8, msg_lsn: i64) -> DecodeReply {
         st.tx_changes = 0;
         return DecodeReply { ok: true, rc: 0, committed: false, confirmed_lsn: st.confirmed_lsn };
     }
-    if core::is_dml(tag) {
+    if etl_pglogical_core::is_dml(tag) {
         if !st.in_tx { return DecodeReply { ok: false, rc: 2, committed: false, confirmed_lsn: st.confirmed_lsn }; }
         st.last_lsn = msg_lsn;
         st.tx_changes += 1;
