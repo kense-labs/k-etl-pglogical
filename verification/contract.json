@@ -1,0 +1,8 @@
+{
+  "scope": "PostgreSQL pgoutput 逻辑复制消息状态机，强制事务必须按 Begin(B)->DML(I/U/D)->Commit(C) 顺序推进并单调更新确认 LSN。",
+  "domain": "事务激活状态 0..1、消息类型 B/I/U/D/C/X 与 LSN 顺序共 36 组逻辑复制解码。",
+  "mutant": [
+    "    if msg_lsn <= st.last_lsn {",
+    "    if msg_lsn < st.last_lsn {"
+  ]
+}
