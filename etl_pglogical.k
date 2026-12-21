@@ -17,13 +17,13 @@ struct DecodeReply {
     confirmed_lsn: i64  = 0,
 }
 
-fn pglogical_diagnostic(rc: i64) -> const u8[:] {
+inline fn pglogical_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "non-monotonic replication LSN"; }
     return "invalid pgoutput transaction state transition";
 }
 
-fn decode_change(st: ReplState&, tag: u8, msg_lsn: i64) -> DecodeReply {
+inline fn decode_change(st: ReplState&, tag: u8, msg_lsn: i64) -> DecodeReply {
     if msg_lsn <= st.last_lsn {
         return DecodeReply { ok: false, rc: 1, committed: false, confirmed_lsn: st.confirmed_lsn };
     }
